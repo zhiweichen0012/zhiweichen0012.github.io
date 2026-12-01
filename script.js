@@ -130,9 +130,15 @@ function renderTeaching() {
 function renderUpdatedDate() {
   const value = window.siteContent.site.lastUpdated;
   const date = new Date(`${value}T00:00:00`);
-  const element = document.querySelector("#last-updated");
-  element.dateTime = value;
-  element.textContent = new Intl.DateTimeFormat(currentLanguage === "zh" ? "zh-CN" : "en-US", {year:"numeric",month:"long",day:"numeric"}).format(date);
+  const formattedDate = new Intl.DateTimeFormat(
+    currentLanguage === "zh" ? "zh-CN" : "en-US",
+    { year: "numeric", month: "long", day: "numeric" },
+  ).format(date);
+
+  document.querySelectorAll("time[data-last-updated]").forEach((element) => {
+    element.dateTime = value;
+    element.textContent = formattedDate;
+  });
 }
 function setLanguage(language) {
   currentLanguage = interfaceText[language] ? language : "zh";
