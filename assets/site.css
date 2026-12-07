@@ -1,0 +1,694 @@
+/* 方案二十四。页面宽度、主色及字体集中在此处。 */
+:root {
+  --width: 984px;
+  --gutter: 32px;
+  --bar: 78px;
+  --ink: #19212c;
+  --navy: #102e51;
+  --blue: #273c83;
+  --link: #154f97;
+  --muted: #4b5d70;
+  --line: #c7d3df;
+  --sans: Arial, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --serif: "Times New Roman", "Liberation Serif", "Songti SC", "Noto Serif CJK SC", serif;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+main > section {
+  scroll-margin-top: calc(var(--bar) + 24px);
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: white;
+  font: 19px/1.5 var(--serif);
+  overflow-wrap: anywhere;
+}
+html:lang(zh) body {
+  font: 17.5px/1.8 var(--sans);
+}
+a {
+  color: var(--link);
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+}
+.wrap {
+  width: min(var(--width), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+.skip {
+  position: fixed;
+  top: -90px;
+  left: 8px;
+  background: white;
+  padding: 10px;
+  z-index: 5;
+}
+.skip:focus {
+  top: 6px;
+}
+#notice {
+  white-space: pre-wrap;
+  padding: 12px;
+  color: #8c2318;
+  background: #fff4e9;
+  font: 16px/1.5 var(--sans);
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: white;
+  border-bottom: 1px solid #ced6de;
+}
+.bar-inner {
+  display: grid;
+  grid-template-columns: 90px 1fr 90px;
+  align-items: center;
+  height: var(--bar);
+  font: 17px/1.4 var(--sans);
+}
+.brand {
+  width: 44px;
+  display: flex;
+  align-items: center;
+  height: 48px;
+}
+.brand img {
+  width: 36px;
+  height: auto;
+}
+nav,
+.controls,
+#language {
+  display: flex;
+  align-items: center;
+}
+nav {
+  justify-content: center;
+  gap: clamp(17px, 2.5vw, 32px);
+}
+nav a {
+  position: relative;
+  color: #202b38;
+  white-space: nowrap;
+  padding: 12px 0;
+}
+nav a:hover,
+nav a[aria-current] {
+  color: var(--blue);
+  text-decoration: none;
+}
+nav a[aria-current] {
+  text-shadow:
+    0 0 0.55px currentColor,
+    0 0 0.55px currentColor;
+}
+nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 2px;
+  background: var(--blue);
+}
+nav:lang(zh) {
+  gap: clamp(18px, 3vw, 38px);
+  letter-spacing: 0.03em;
+}
+.controls {
+  justify-content: flex-end;
+  gap: 12px;
+}
+#language {
+  font-size: 16px;
+  gap: 8px;
+  color: #233853;
+  min-height: 44px;
+}
+#menu {
+  display: none;
+}
+main.wrap {
+  margin-top: 42px;
+}
+.identity {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  column-gap: 30px;
+  align-items: center;
+  margin-bottom: 26px;
+}
+/* 按原图比例完整显示，换照片时无需重新设定取景范围。 */
+.portrait {
+  display: block;
+  width: 100%;
+  grid-row: 1;
+  align-self: center;
+  cursor: zoom-in;
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto 4 / 5;
+}
+.photo-view {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 24px);
+}
+.photo-view::backdrop {
+  background: rgba(10, 17, 30, 0.82);
+}
+.photo-view img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 86px);
+  max-height: calc(100dvh - 86px);
+  margin: auto;
+  cursor: zoom-out;
+}
+.photo-view button {
+  display: block;
+  margin: 0 0 4px auto;
+  min-height: 44px;
+  padding: 0 8px;
+  color: white;
+  background: transparent;
+  border: 0;
+  font: 16px var(--sans);
+  cursor: pointer;
+}
+.photo-view button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -3px;
+}
+@media print {
+  .photo-view {
+    display: none;
+  }
+}
+.who {
+  font: 20px/1.34 var(--serif);
+}
+.who:lang(zh) {
+  font: 17.5px/1.5 var(--sans);
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+h1,
+h2 {
+  color: var(--navy);
+  font-family: var(--serif);
+}
+h1 {
+  font-size: 34px;
+  line-height: 1.13;
+  letter-spacing: -0.02em;
+  margin-bottom: 9px;
+}
+h1:lang(zh) {
+  font-size: 30px;
+  line-height: 1.25;
+  letter-spacing: 0.055em;
+}
+.unit {
+  margin-top: 1px;
+  color: #38475a;
+}
+.contacts,
+.profiles,
+.courses {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  row-gap: 3px;
+}
+.contacts,
+.profiles {
+  font: 16px/1.5 var(--sans);
+}
+.contacts {
+  margin-top: 12px;
+}
+.contacts a {
+  color: #253d55;
+}
+.profiles {
+  margin-top: 5px;
+}
+.contacts b,
+.profiles b,
+.courses b {
+  font-weight: 400;
+  color: #788a9f;
+  padding-inline: 13px;
+}
+.bio p + p {
+  margin-top: 12px;
+}
+.bio a,
+#admissions p a {
+  color: #064fa0;
+}
+.bio a {
+  white-space: nowrap;
+}
+section + section {
+  margin-top: 38px;
+}
+#news {
+  margin-top: 30px;
+}
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 7px;
+  margin-bottom: 13px;
+}
+h2 {
+  font-size: 28px;
+  line-height: 1.25;
+}
+h2:lang(zh) {
+  font-size: 25px;
+}
+.side,
+small,
+.legend,
+footer,
+.mail {
+  font: 15.5px/1.5 var(--sans);
+  color: var(--muted);
+}
+.side a {
+  font-size: 16px;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+.news li {
+  display: grid;
+  grid-template-columns: 105px 1fr;
+  align-items: baseline;
+  margin: 4px 0;
+}
+time {
+  font: 16px/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: #465976;
+}
+.accent {
+  color: #17497f;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 23px;
+  margin: -3px 0 17px;
+}
+.papers {
+  font: 18px/1.4 var(--serif);
+}
+.papers li + li {
+  margin-top: 22px;
+}
+.papers h3 {
+  font: bold 21px/1.28 var(--serif);
+  margin-bottom: 2px;
+  text-wrap: pretty;
+  color: var(--navy);
+}
+.author {
+  display: inline-block;
+}
+sup {
+  font-size: 0.72em;
+  line-height: 0;
+}
+.citation {
+  color: #263446;
+}
+.projects li {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 7px 0;
+}
+.projects li span:last-child {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#team h3 {
+  font-size: 1em;
+  margin: 17px 0 7px;
+}
+.members li,
+dl > div {
+  display: grid;
+  grid-template-columns: 238px minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: baseline;
+  margin: 9px 0;
+}
+.members li:not(.alum) {
+  grid-template-columns: 238px minmax(0, 1fr) 264px;
+}
+.members:lang(zh) li,
+dl:lang(zh) > div {
+  grid-template-columns: 196px minmax(0, 1fr);
+}
+.members:lang(zh) li:not(.alum) {
+  grid-template-columns: 196px minmax(0, 1fr) 264px;
+}
+.members li > div:first-child a {
+  color: inherit;
+}
+.members .mail {
+  grid-column: 3;
+  text-align: right;
+  font-size: 16px;
+}
+dt {
+  font-weight: bold;
+}
+#admissions p {
+  margin-top: 13px;
+}
+footer.wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 44px;
+  border-top: 1px solid var(--line);
+  padding: 18px 0 max(26px, env(safe-area-inset-bottom));
+}
+@media (max-width: 900px) {
+  :root {
+    --bar: 63px;
+    --gutter: 26px;
+  }
+  .bar-inner {
+    display: flex;
+    justify-content: space-between;
+  }
+  .brand img {
+    width: 32px;
+  }
+  #menu {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -9px;
+    border: 0;
+    background: none;
+    color: var(--navy);
+    cursor: pointer;
+  }
+  #menu span,
+  #menu span::before,
+  #menu span::after {
+    display: block;
+    width: 21px;
+    height: 2px;
+    background: currentColor;
+  }
+  #menu span {
+    position: relative;
+  }
+  #menu span::before,
+  #menu span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -7px;
+  }
+  #menu span::after {
+    top: 7px;
+  }
+  .open #menu span {
+    background: transparent;
+  }
+  .open #menu span::before,
+  .open #menu span::after {
+    top: 0;
+    transform: rotate(45deg);
+  }
+  .open #menu span::after {
+    transform: rotate(-45deg);
+  }
+  nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: white;
+    border-block: 1px solid var(--line);
+    max-height: calc(100vh - var(--bar));
+    overflow: auto;
+    padding: 8px var(--gutter) 15px;
+    box-shadow: 0 10px 16px #1729410b;
+  }
+  .open nav {
+    display: block;
+  }
+  nav a {
+    display: block;
+    padding: 12px 0;
+  }
+  nav a[aria-current]::after {
+    height: 18px;
+    width: 2px;
+    left: -10px;
+    bottom: auto;
+    top: 15px;
+  }
+  main.wrap {
+    margin-top: 30px;
+  }
+  .members li:not(.alum),
+  .members:lang(zh) li:not(.alum),
+  .members li.alum,
+  .members:lang(zh) li.alum {
+    grid-template-columns: minmax(180px, 32%) 1fr;
+  }
+  .members .mail {
+    grid-column: 2;
+    text-align: left;
+  }
+  .members li {
+    margin: 14px 0;
+  }
+  dl > div,
+  dl:lang(zh) > div {
+    grid-template-columns: 190px 1fr;
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --gutter: 20px;
+    --bar: 58px;
+  }
+  body {
+    font-size: 18px;
+    line-height: 1.48;
+  }
+  html:lang(zh) body {
+    font-size: 16px;
+    line-height: 1.78;
+  }
+  main.wrap {
+    margin-top: 23px;
+  }
+  .identity {
+    grid-template-columns: clamp(94px, 28vw, 124px) minmax(0, 1fr);
+    column-gap: 18px;
+    margin-bottom: 22px;
+  }
+  /* 手机端将邮箱和学术链接放到照片下方，横跨两列。 */
+  .info {
+    display: contents;
+  }
+  .who,
+  .who:lang(zh) {
+    font-size: 16px;
+    line-height: 1.36;
+  }
+  h1,
+  h1:lang(zh) {
+    font-size: clamp(23px, 6.4vw, 28px);
+    margin-bottom: 8px;
+  }
+  .unit {
+    margin-top: 4px;
+  }
+  .contacts,
+  .profiles {
+    grid-column: 1/-1;
+    font-size: 15px;
+    column-gap: 16px;
+  }
+  .contacts {
+    margin-top: 14px;
+    row-gap: 1px;
+  }
+  .profiles {
+    margin-top: 6px;
+    row-gap: 3px;
+  }
+  .contacts b,
+  .profiles b,
+  .courses b {
+    display: none;
+  }
+  .courses {
+    gap: 6px 18px;
+  }
+  .contacts a,
+  .profiles a {
+    display: inline-block;
+    min-height: 25px;
+  }
+  .bio p + p {
+    margin-top: 11px;
+  }
+  section + section,
+  #news {
+    margin-top: 28px;
+  }
+  h2,
+  h2:lang(zh) {
+    font-size: 23px;
+  }
+  .heading {
+    margin-bottom: 12px;
+  }
+  .side {
+    flex-basis: 100%;
+  }
+  .side,
+  .side a,
+  .legend,
+  small,
+  footer {
+    font-size: 14px;
+  }
+  .news li {
+    grid-template-columns: 76px 1fr;
+    margin: 8px 0;
+  }
+  time {
+    font-size: 14px;
+  }
+  .papers {
+    font-size: 16.5px;
+  }
+  .papers h3 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .papers li + li {
+    margin-top: 19px;
+  }
+  .projects li {
+    display: block;
+    margin: 13px 0;
+  }
+  .projects li span:last-child {
+    display: block;
+    font: 14px/1.6 var(--sans);
+    color: var(--muted);
+  }
+  #team .members li,
+  dl > div,
+  dl:lang(zh) > div {
+    display: block;
+    margin: 15px 0;
+  }
+  #team h3 {
+    font-size: 1.06em;
+    margin: 20px 0 0;
+  }
+  .area {
+    color: #354355;
+  }
+  .members .mail {
+    font-size: 15px;
+  }
+  dt {
+    margin-bottom: 3px;
+  }
+}
+@media (max-width: 370px) {
+  :root {
+    --gutter: 16px;
+  }
+  .identity {
+    column-gap: 13px;
+  }
+  .who,
+  .who:lang(zh) {
+    font-size: 15px;
+  }
+}
+@media print {
+  .bar,
+  .skip,
+  footer a {
+    display: none;
+  }
+  .wrap {
+    width: auto;
+  }
+  main.wrap {
+    margin: 0;
+  }
+  a {
+    color: inherit;
+  }
+  .papers li,
+  .members li,
+  dl > div,
+  .identity {
+    break-inside: avoid;
+  }
+  .heading,
+  h3 {
+    break-after: avoid;
+  }
+  body,
+  html:lang(zh) body {
+    font-size: 11pt;
+  }
+}
