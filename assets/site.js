@@ -175,17 +175,18 @@
       rows.length
         ? "<h3>" + title + '</h3><ul class="members">' + rows.map(member).join("") + "</ul>"
         : "";
+    const sorted = [...items].sort(Site.studentOrder);
     const current = Object.keys(degrees)
       .map((k) =>
         group(
           t(...degrees[k]),
-          items.filter((v) => v.group === k && !v.graduated).sort((a, b) => a.year - b.year),
+          sorted.filter((v) => v.group === k && !v.graduated),
         ),
       )
       .join("");
     const alumni = group(
       t("Alumni", "已毕业学生"),
-      items.filter((v) => v.graduated).sort((a, b) => b.graduated - a.graduated),
+      sorted.filter((v) => v.graduated),
     );
     return section("team", t("Research Group", "学术团队"), current + alumni);
   }

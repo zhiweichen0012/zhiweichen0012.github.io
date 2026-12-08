@@ -42,4 +42,23 @@ assert.equal(
   S.authorList("A. He, B. Li, C. Liu, D. Wang, Zhiwei Chen*", "Zhiwei Chen").at(-1).self,
   true,
 );
+// 同级按姓排序，跨年级先看入学年。毕业生按毕业年倒序。
+const student = (en, year, extra = {}) => ({ group: "master", name: { en }, year, ...extra });
+const sample = [
+  student("Amy Zhu", 2025),
+  student("Zoe Zhang", 2025),
+  student("Bo He", 2026),
+  student("Zeng, Bo", 2025),
+  student("Ana Zhang", 2025),
+  student("Ou Yang Ming", 2025, { sortSurname: "Ouyang" }),
+  student("Alice Chen", 2021, { graduated: 2024 }),
+  student("Bo Zhao", 2022, { graduated: 2025 }),
+  student("Qin Li", 2022, { graduated: 2025 }),
+  student("Yan An", 2024, { group: "undergraduate" }),
+  student("Jin Wu", 2026, { group: "phd" }),
+];
+assert.deepEqual(sample.sort(S.studentOrder).map((v) => v.name.en), [
+  "Jin Wu", "Ou Yang Ming", "Zeng, Bo", "Ana Zhang", "Zoe Zhang", "Amy Zhu",
+  "Bo He", "Yan An", "Qin Li", "Bo Zhao", "Alice Chen",
+]);
 process.exitCode = failures ? 1 : 0;

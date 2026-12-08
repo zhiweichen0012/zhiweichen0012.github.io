@@ -43,11 +43,12 @@ window.Site = (() => {
     },
     students: {
       name: "学术团队",
-      hint: "保留培养层次和入学年。毕业后填写毕业年份及去向，学生自动移入“已毕业学生”。在校生显示邮箱，毕业生默认仅显示去向。文件内信息均可公开读取。",
+      hint: "各组按入学年份从早到晚排列，同级按姓氏拼音排序。默认取英文姓名的最后一词，特殊写法可填写排序用姓氏。填写毕业年份后自动移入“已毕业学生”，按毕业年份从新到旧排列。文件内信息均可公开读取。",
       fields: [
         ["group", "培养层次", groups],
         ...pair("name", "姓名"),
-        ["year", "入学年份", "year"],
+        ["sortSurname", "排序用姓氏拼音（通常留空，复姓或姓在前时可填写）", "text", true],
+        ["year", "入学年份（如 2025 表示 2025 级）", "year"],
         ...pair("research", "研究方向", "text", true),
         ["email", "公开邮箱", "email", true],
         ["url", "个人主页", "url", true],
@@ -195,6 +196,25 @@ window.Site = (() => {
     return problems;
   }
   const newer = (a, b) => String(b.date).localeCompare(String(a.date));
+  // 两种语言和本地表单共用同一排序。以本人英文署名中的姓为准，避免多音姓误读。
+  const levels = Object.keys(groups);
+  const alphabet = new Intl.Collator("en", { sensitivity: "base", ignorePunctuation: true });
+  const pinyin = new Intl.Collator("zh-Hans-u-co-pinyin");
+  function surname(row) {
+    const name = (row.name?.en || "").trim();
+    return row.sortSurname?.trim() || (name.includes(",") ? name.split(",")[0] : name.split(/\s+/).pop());
+  }
+  function studentOrder(a, b) {
+    const left = Boolean(a.graduated), right = Boolean(b.graduated);
+    if (left !== right) return left ? 1 : -1;
+    const rank = left
+      ? Number(b.graduated) - Number(a.graduated)
+      : levels.indexOf(a.group) - levels.indexOf(b.group) || Number(a.year) - Number(b.year);
+    return rank ||
+      alphabet.compare(surname(a), surname(b)) ||
+      alphabet.compare((a.name?.en || "").trim(), (b.name?.en || "").trim()) ||
+      pinyin.compare(a.name?.zh || "", b.name?.zh || "");
+  }
   function shortName(raw) {
     const parts = raw.replace(/[†*]/g, "").trim().split(/\s+/);
     const last = parts.pop();
@@ -257,6 +277,7 @@ window.Site = (() => {
     fresh,
     errors,
     newer,
+    studentOrder,
     authorList,
     announcement,
     serialize,

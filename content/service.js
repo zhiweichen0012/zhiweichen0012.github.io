@@ -12,15 +12,15 @@ window.YS.service = [
       "en": "Journal Reviewer",
       "zh": "期刊审稿"
     },
-    "en": "IJCV, TIP, JEIT",
-    "zh": "IJCV、TIP、JEIT"
+    "en": "TPAMI, IJCV, TIP, TMM, TNNLS, JEIT, Computer Engineering",
+    "zh": "TPAMI、IJCV、TIP、TMM、TNNLS、《电子与信息学报》、《计算机工程》"
   },
   {
     "label": {
       "en": "Conference Reviewer",
       "zh": "会议审稿"
     },
-    "en": "AAAI, ACL, CVPR, ECCV, ICCV, ICLR, ICML, NeurIPS",
-    "zh": "AAAI、ACL、CVPR、ECCV、ICCV、ICLR、ICML、NeurIPS"
+    "en": "AAAI, CVPR, ECCV, ICCV, ICLR, ICML, NeurIPS, ICME, ICASSP",
+    "zh": "AAAI、CVPR、ECCV、ICCV、ICLR、ICML、NeurIPS、ICME、ICASSP"
   }
 ];

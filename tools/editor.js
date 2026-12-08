@@ -67,12 +67,8 @@
     if (key === "news") return row.date + "  " + (row.kind === "text" ? row.zh : row.venue);
     if (key === "publications") return row.date + "  " + row.short + "  " + row.title;
     if (key === "students")
-      return (
-        (row.graduated ? "已毕业 · " : "") +
-        (row.name?.zh || row.name?.en || "") +
-        " " +
-        (row.year || "")
-      );
+      return (row.name?.zh || row.name?.en || "新学生") +
+        (row.graduated ? " · " + row.graduated + " 届" : row.year ? " · " + row.year + " 级" : "");
     return row.label?.zh || row.zh;
   }
   function list() {
@@ -82,6 +78,7 @@
     $("listTitle").textContent = schema().name + " · " + rows().length;
     const entries = rows().map((r, i) => ({ r, i }));
     if (["news", "publications"].includes(key)) entries.sort((a, b) => Site.newer(a.r, b.r));
+    if (key === "students") entries.sort((a, b) => Site.studentOrder(a.r, b.r));
     for (const { r, i } of entries) {
       if (query && !JSON.stringify(r).toLowerCase().includes(query)) continue;
       const b = document.createElement("button"),
@@ -104,6 +101,7 @@
     $("hint").textContent = schema().hint;
     $("actions").hidden = schema().single || !current();
     $("add").hidden = $("search").hidden = !!schema().single;
+    $("up").hidden = $("down").hidden = key === "students";
     const manualOrder = !["news", "publications", "students"].includes(key);
     $("up").textContent = manualOrder ? "上移" : "按文件顺序上移";
     $("down").textContent = manualOrder ? "下移" : "按文件顺序下移";
@@ -207,6 +205,7 @@
           : v;
     const one = (row) => {
       const result = trim(row);
+      if (k === "students" && !result.sortSurname) delete result.sortSurname;
       if (k === "news")
         for (const field of row.kind === "text" ? ["count", "venue"] : ["en", "zh"])
           delete result[field];
@@ -214,7 +213,9 @@
         if (result[field] === "" && !(k === "students" || k === "teaching")) delete result[field];
       return result;
     };
-    return Site.schema[k].single ? one(obj) : obj.map(one);
+    if (Site.schema[k].single) return one(obj);
+    const cleaned = obj.map(one);
+    return k === "students" ? cleaned.sort(Site.studentOrder) : cleaned;
   }
   const exportText = (k) => Site.serialize(k, clean(k, data[k]));
   $("download").onclick = () => {
